@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WinTech Partners | Innovation Through Partnership</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #fafafa;
+            --bg-secondary: #ffffff;
+            --bg-dark: #0d1117;
+            --bg-dark-secondary: #161b22;
+            --text-dark: #1a1a1a;
+            --text-medium: #4a4a4a;
+            --text-light: #717171;
+            --text-inverse: #f0f0f0;
+            --text-inverse-muted: #a0a0a0;
+            --accent: #2c5282;
+            --accent-light: #3d6a9f;
+            --accent-subtle: rgba(44, 82, 130, 0.08);
+            --border-light: #e8e8e8;
+            --border-dark: #2d333b;
+            --gradient-brand: linear-gradient(135deg, #00d4ff 0%, #4169e1 25%, #8b5cf6 50%, #d946ef 75%, #ec4899 100%);
+            --cyan: #00d4ff;
+            --blue: #4169e1;
+            --purple: #8b5cf6;
+            --magenta: #d946ef;
+            --pink: #ec4899;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-dark);
+            line-height: 1.7;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 250, 250, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 1rem 4rem;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -0.03em;
+        }
+
+        .logo span {
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-dark);
+        }
+
+        .nav-cta {
+            background: var(--bg-dark);
+            color: var(--text-inverse);
+            padding: 0.75rem 1.75rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            background: var(--purple);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 4rem 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 4.5rem);
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--bg-dark);
+            color: var(--text-inverse);
+            padding: 1rem 2rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary:hover {
+            background: var(--purple);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-dark);
+            padding: 1rem 2rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            border: 1px solid var(--border-light);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-dark);
+        }
+
+        /* Stats Strip */
+        .stats-strip {
+            background: var(--bg-dark);
+            padding: 4rem;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-inverse-muted);
+            letter-spacing: 0.05em;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 7rem 4rem;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2.25rem, 4vw, 3rem);
+            color: var(--text-dark);
+            max-width: 700px;
+        }
+
+        /* Approach Section - The Educator's Advantage */
+        .approach {
+            background: var(--bg-secondary);
+        }
+
+        .approach-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .approach-text h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .approach-text p {
+            color: var(--text-medium);
+            margin-bottom: 1.5rem;
+            font-size: 1.0625rem;
+        }
+
+        .approach-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .approach-sidebar {
+            position: sticky;
+            top: 8rem;
+        }
+
+        .approach-quote {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.75rem;
+            font-style: italic;
+            color: var(--text-dark);
+            line-height: 1.4;
+            padding-left: 2rem;
+            border-left: 3px solid transparent;
+            border-image: var(--gradient-brand) 1;
+        }
+
+        /* Solutions Section */
+        .solutions {
+            background: var(--bg-primary);
+        }
+
+        .solutions-categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0;
+        }
+
+        .solution-category-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin: -0.5px;
+        }
+
+        .solution-category-card:last-child {
+            grid-column: 1 / -1;
+        }
+
+        .card-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .solution-category-card:nth-child(1) .card-accent {
+            background: linear-gradient(180deg, #00d4ff, #4169e1);
+        }
+
+        .solution-category-card:nth-child(2) .card-accent {
+            background: linear-gradient(180deg, #4169e1, #8b5cf6);
+        }
+
+        .solution-category-card:nth-child(3) .card-accent {
+            background: linear-gradient(180deg, #8b5cf6, #d946ef);
+        }
+
+        .solution-category-card:nth-child(4) .card-accent {
+            background: linear-gradient(180deg, #d946ef, #ec4899);
+        }
+
+        .solution-category-card:nth-child(5) .card-accent {
+            background: linear-gradient(90deg, #00d4ff, #4169e1, #8b5cf6, #d946ef, #ec4899);
+            height: 4px;
+            width: 100%;
+        }
+
+        .solution-category-card:hover {
+            background: #f8f9fb;
+        }
+
+        .solution-category-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            padding-left: 1rem;
+        }
+
+        .solution-category-card p {
+            font-size: 0.9375rem;
+            color: var(--text-medium);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+        }
+
+        .solution-list {
+            font-size: 0.8125rem;
+            color: var(--text-light);
+            font-weight: 500;
+            padding: 0.75rem 0 0 1rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* Partnership Section */
+        .partnership {
+            background: var(--bg-dark);
+            color: var(--text-inverse);
+        }
+
+        .partnership .section-tag {
+            color: var(--text-inverse-muted);
+        }
+
+        .partnership .section-title {
+            color: var(--text-inverse);
+        }
+
+        .partnership-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .partnership-benefits {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .benefit {
+            padding: 2rem;
+            background: var(--bg-dark-secondary);
+            border: 1px solid var(--border-dark);
+        }
+
+        .benefit h4 {
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-inverse);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .benefit p {
+            font-size: 0.875rem;
+            color: var(--text-inverse-muted);
+        }
+
+        .partnership-highlight {
+            text-align: center;
+            padding: 3rem;
+            border: 1px solid var(--border-dark);
+        }
+
+        .highlight-number {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 6rem;
+            font-weight: 600;
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .highlight-label {
+            font-size: 1rem;
+            color: var(--text-inverse-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Mission Section */
+        .mission {
+            background: var(--bg-secondary);
+        }
+
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .mission-text p {
+            font-size: 1.125rem;
+            color: var(--text-medium);
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-stat {
+            text-align: center;
+            padding: 4rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+        }
+
+        .mission-stat-number {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 5rem;
+            font-weight: 600;
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .mission-stat-label {
+            font-size: 1rem;
+            color: var(--text-medium);
+            margin-top: 1rem;
+            max-width: 250px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--bg-primary);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            color: var(--text-medium);
+            margin-bottom: 2rem;
+            font-size: 1.0625rem;
+        }
+
+        .contact-details {
+            color: var(--text-medium);
+            font-size: 0.9375rem;
+        }
+
+        .contact-details a {
+            color: var(--purple);
+            text-decoration: none;
+        }
+
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            background: var(--bg-secondary);
+            padding: 3rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-medium);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            padding: 0.875rem 1rem;
+            font-size: 0.9375rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--purple);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            padding: 5rem 4rem 2rem;
+            color: var(--text-inverse);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            padding-bottom: 4rem;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .footer-brand .logo {
+            color: var(--text-inverse);
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand .logo span {
+            color: var(--text-inverse-muted);
+        }
+
+        .footer-brand p {
+            color: var(--text-inverse-muted);
+            font-size: 0.875rem;
+            max-width: 300px;
+            line-height: 1.7;
+        }
+
+        .footer-column h4 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-inverse-muted);
+            margin-bottom: 1.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: var(--text-inverse);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--text-inverse-muted);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            color: var(--text-inverse-muted);
+            font-size: 0.8125rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .solutions-categories {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            section {
+                padding: 5rem 2rem;
+            }
+
+            .hero {
+                padding: 7rem 2rem 4rem;
+            }
+
+            .approach-content,
+            .partnership-content,
+            .mission-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .approach-sidebar {
+                position: relative;
+                top: 0;
+            }
+
+            .solutions-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .solution-category-card:last-child {
+                grid-column: auto;
+            }
+            
+            .solution-category-card:nth-child(5) .card-accent {
+                width: 4px;
+                height: 100%;
+                background: linear-gradient(180deg, #00d4ff, #ec4899);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .partnership-benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-brand p {
+                max-width: none;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Win<span>Tech</span> Partners</div>
+        <ul class="nav-links">
+            <li><a href="#solutions">Solutions</a></li>
+            <li><a href="#partnership">Partnership</a></li>
+            <li><a href="#mission">Mission</a></li>
+            <li><a href="#approach">Our Approach</a></li>
+        </ul>
+        <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="nav-cta">Get in Touch</button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">Innovation Through Partnership</div>
+            <h1>We build technology that solves real problems.</h1>
+            <p class="hero-subtitle">Where decades of global enterprise experience meet deep educational expertise. We don't just sell the solutions asked for—we sell the solutions needed.</p>
+            <div class="hero-buttons">
+                <button onclick="document.getElementById('solutions').scrollIntoView({behavior: 'smooth'})" class="btn-primary">Explore Solutions</button>
+                <button onclick="document.getElementById('partnership').scrollIntoView({behavior: 'smooth'})" class="btn-secondary">Partner With Us</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip">
+        <div class="stats-container">
+            <div class="stat">
+                <div class="stat-number">20+</div>
+                <div class="stat-label">Solutions in Development</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">30%</div>
+                <div class="stat-label">Partner Margins</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">20%</div>
+                <div class="stat-label">Profits to Cancer Scholarships</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Solutions Section -->
+    <section class="solutions" id="solutions">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-tag">Our Solutions</div>
+                <h2 class="section-title">A portfolio built to solve real problems</h2>
+            </div>
+            <div class="solutions-categories fade-in">
+                <div class="solution-category-card">
+                    <div class="card-accent"></div>
+                    <h3>Sales & Business Intelligence</h3>
+                    <p>Intelligence platforms for IT resellers and channel partners, operational efficiency tools, and comprehensive cybersecurity solutions.</p>
+                    <div class="solution-list">SalesStackAI, OPSslayer, Meridian Security</div>
+                </div>
+                
+                <div class="solution-category-card">
+                    <div class="card-accent"></div>
+                    <h3>AI & Communication Technology</h3>
+                    <p>Voice synthesis, conversational interfaces, communication analysis, multi-model AI access, and tools for comparing AI capabilities.</p>
+                    <div class="solution-list">Orion Voice, TrueVoice AI, ConvoClarity, AI Aggregator, Model-Wars</div>
+                </div>
+                
+                <div class="solution-category-card">
+                    <div class="card-accent"></div>
+                    <h3>Career & Professional Development</h3>
+                    <p>Tools for interview preparation, career coaching, pitch optimization, and virtual workforce solutions that scale with business demands.</p>
+                    <div class="solution-list">YourInterviewAI, Pretty Good Pitch, YourOnlineEmployee.com</div>
+                </div>
+                
+                <div class="solution-category-card">
+                    <div class="card-accent"></div>
+                    <h3>Social & Lifestyle</h3>
+                    <p>International dating with AI-mediated communication and safety features, social engagement platforms, creative content tools, and virtual sommelier experiences.</p>
+                    <div class="solution-list">TrueConnect, Compatibility Talk, Let's Chat Online, Which One Would You, allureAImodels, Online Wine Tasting</div>
+                </div>
+                
+                <div class="solution-category-card">
+                    <div class="card-accent"></div>
+                    <h3>Faith & Personal Growth</h3>
+                    <p>Scripture guidance and AI-powered spiritual wisdom tailored to whatever season of life someone is navigating.</p>
+                    <div class="solution-list">Bible for Life Stages, Life Stages AI</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnership Section -->
+    <section class="partnership" id="partnership">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-tag">Partnership</div>
+                <h2 class="section-title">Channel-friendly by design</h2>
+            </div>
+            <div class="partnership-content">
+                <div class="fade-in">
+                    <p style="color: var(--text-inverse-muted); font-size: 1.0625rem; margin-bottom: 2.5rem; max-width: 500px;">We believe in the power of partnerships. When you grow, we grow together. When we lack in-house expertise, we strategically partner with those who have it.</p>
+                    <div class="partnership-benefits">
+                        <div class="benefit">
+                            <h4>Generous Margins</h4>
+                            <p>Up to 30% margin on all partner transactions.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Full Enablement</h4>
+                            <p>Complete training and certification programs.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Sales Support</h4>
+                            <p>Co-selling resources and technical assistance.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Growth Programs</h4>
+                            <p>Marketing development funds and lead sharing.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="partnership-highlight fade-in">
+                    <div class="highlight-number">30%</div>
+                    <div class="highlight-label">Partner Margin</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission" id="mission">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-tag">Our Mission</div>
+                <h2 class="section-title">Business with purpose</h2>
+            </div>
+            <div class="mission-content">
+                <div class="mission-text fade-in">
+                    <p>Every success we achieve fuels something bigger than business. Twenty percent of all WinTech Partners profits are donated to educational scholarships for children impacted by cancer.</p>
+                    <p>When you partner with us, you're not just growing your business—you're helping a young person access the education they deserve, despite the challenges they face.</p>
+                    <p>This isn't a marketing angle. It's why we do what we do.</p>
+                </div>
+                <div class="mission-stat fade-in">
+                    <div class="mission-stat-number">20%</div>
+                    <div class="mission-stat-label">of all profits donated to cancer education scholarships</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-container">
+            <div class="contact-container">
+                <div class="contact-info fade-in">
+                    <h3>Let's talk.</h3>
+                    <p>Whether you're exploring partnership opportunities, interested in our solutions, or just want to learn more about what we're building—we'd like to hear from you.</p>
+                    <div class="contact-details">
+                        <p><a href="mailto:hello@wintechpartners.com">hello@wintechpartners.com</a></p>
+                    </div>
+                </div>
+                <form class="contact-form fade-in">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" placeholder="John">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" placeholder="Smith">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="john@company.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" placeholder="Your Company">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="interest">Interest</label>
+                            <select id="interest">
+                                <option value="">Select your interest</option>
+                                <option value="partnership">Partnership Opportunities</option>
+                                <option value="solutions">Solution Inquiry</option>
+                                <option value="demo">Request a Demo</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Tell us about your needs..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach Section -->
+    <section class="approach" id="approach">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-tag">Our Approach</div>
+                <h2 class="section-title">The Educator's Advantage</h2>
+            </div>
+            <div class="approach-content">
+                <div class="approach-text fade-in">
+                    <p>Most companies treat sales as a game of persuasion. Convince harder, speak louder, push faster. At WinTech Partners, we've never bought into that. We treat sales as education—and that single shift changes everything about how we work.</p>
+                    
+                    <p>In a world currently obsessed with AI and rapid-fire tech shifts, we realize that every meaningful buying decision is actually a learning journey. Our clients aren't just picking a vendor; they're wrestling with hype, unlearning old habits, and trying to find enough clarity to make a move. To us, confusion and hesitation aren't "roadblocks" we need to smash through. They are the terrain we have to navigate.</p>
+                    
+                    <p>Our foundation in education gives us an unfair advantage on that terrain. It has trained us to read a room in real time. When a client tells us what they "need" in an AI solution, we listen—but we are also listening for what they actually mean. We know how to spot the gap between a surface-level request and the underlying friction that is actually slowing them down.</p>
+                    
+                    <p>Most tech firms just take the order. They hear an obvious business process mentioned and they build for it. We do the opposite. We listen for how you think, and then we help you see what you might be missing. We look past the standard workflows and find the esoteric processes—those quiet, complex, or overlooked pieces of a business that are often the most critical candidates for transformation.</p>
+                    
+                    <p>We also know that if a concept isn't landing, saying it louder doesn't help. People process information differently. They need different analogies, different pacing, and different entry points. While other teams just repeat the same pitch, we listen for how someone is thinking and we adapt. We reframe. We simplify. We aren't chasing a "yes"—we're chasing the moment the lightbulb goes off. We want our partners to have durable confidence in the tech they are adopting, not a fragile agreement based on a pitch they didn't fully understand.</p>
+                    
+                    <p>Our partners can feel that difference. They know they aren't being pushed toward a quota; they're being guided toward the right decision for them. When the pressure drops, the honesty goes up. They ask the real questions. They reveal the concerns keeping them up at night. That's when we can move beyond the obvious and start solving the real problems.</p>
+                    
+                    <p>We don't "close" deals by overpowering people with jargon or pressure. We close them by removing the fog. The moment real comprehension happens, we don't have to sell anymore. Our partners are already there, because they finally understand exactly why the decision makes sense.</p>
+                    
+                    <p>That is the educator's advantage. And it's built into everything we do.</p>
+                </div>
+                <div class="approach-sidebar fade-in">
+                    <p class="approach-quote">"Confusion and hesitation aren't roadblocks we need to smash through. They are the terrain we have to navigate."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">Win<span>Tech</span> Partners</div>
+                <p>Innovation through partnership. We build solutions that matter, partner strategically, and give back generously.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Solutions</h4>
+                <ul>
+                    <li><a href="#solutions">AI & Automation</a></li>
+                    <li><a href="#solutions">Sales & Business</a></li>
+                    <li><a href="#solutions">Social & Lifestyle</a></li>
+                    <li><a href="#solutions">Faith & Growth</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#approach">Our Approach</a></li>
+                    <li><a href="#partnership">Partnership</a></li>
+                    <li><a href="#mission">Mission</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Partners</h4>
+                <ul>
+                    <li><a href="#">Partner Portal</a></li>
+                    <li><a href="#">Training</a></li>
+                    <li><a href="#">Resources</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 WinTech Partners. All rights reserved.</p>
+            <p>20% of profits donated to cancer education scholarships.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Form handler
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your interest. We\'ll be in touch soon.');
+        });
+    </script>
+<!-- ElevenLabs Convai Widget -->
+    <elevenlabs-convai agent-id="agent_7101kd2s1054e4grebnen57e8m5s"></elevenlabs-convai>
+    <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</body>
+</html>

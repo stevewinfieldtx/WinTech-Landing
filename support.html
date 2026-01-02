@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Support - WinTech Partners technical support and help center.">
+    <title>Support | WinTech Partners</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #f59e0b;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --text-primary: #f0f0f0;
+            --text-secondary: #a0a0a0;
+            --text-muted: #666666;
+            --transition: cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: cubic-bezier(0.7, 0, 0.3, 1);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: auto; font-size: clamp(14px, 1vw + 0.5rem, 18px); }
+        
+        body {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--darker-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        .cursor { width: 20px; height: 20px; border: 2px solid var(--primary); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: transform 0.1s var(--transition); mix-blend-mode: difference; }
+        .cursor-follower { width: 40px; height: 40px; background: rgba(37, 99, 235, 0.1); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transition: transform 0.3s var(--transition-slow); }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary);
+            transition: width 0.4s var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .language-selector {
+            position: relative;
+        }
+
+        .language-selector select {
+            appearance: none;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 0.6rem 2.5rem 0.6rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s var(--transition);
+            font-family: inherit;
+        }
+
+        .language-selector select:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+        }
+
+        .language-selector select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .language-selector::after {
+            content: '▼';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        .page-header {
+            margin-top: 80px;
+            padding: 6rem 5% 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        }
+
+        .page-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .page-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .support-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 5% 6rem;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .support-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: all 0.3s var(--transition);
+        }
+
+        .support-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(37, 99, 235, 0.3);
+        }
+
+        .support-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .support-card h3 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .support-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .support-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .support-card a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s var(--transition);
+        }
+
+        .support-card a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .faq-section {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .faq-section h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .faq-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .faq-answer {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cursor, .cursor-follower { display: none; }
+            body { cursor: auto; }
+            nav { padding: 1rem 5%; }
+            .nav-links { display: none; }
+            .support-grid { grid-template-columns: 1fr; }
+            .support-card { padding: 2rem; }
+            .faq-section { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav>
+        <div class="logo">WinTech Partners</div>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#portfolio">Portfolio</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="support.html" class="active">Support</a></li>
+                <li><a href="info.html">Info</a></li>
+            </ul>
+            <div class="language-selector">
+                <select id="language-select" aria-label="Language selection">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="vi">Tiếng Việt</option>
+                    <option value="zh">中文</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="ru">Русский</option>
+                    <option value="ko">한국어</option>
+                    <option value="ja">日本語</option>
+                    <option value="th">ไทย</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="page-header">
+            <div class="page-label">Technical Assistance</div>
+            <h1 class="page-title">Support Center</h1>
+            <p class="page-subtitle">
+                Expert assistance across the entire WinTech Partners ecosystem
+            </p>
+        </header>
+
+        <div class="support-content">
+            <div class="support-grid">
+                <div class="support-card">
+                    <div class="support-icon">📧</div>
+                    <h3>Email Support</h3>
+                    <p>Get personalized assistance from our technical experts within 24 hours.</p>
+                    <a href="mailto:support@wintechpartners.com">support@wintechpartners.com</a>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-icon">🔒</div>
+                    <h3>Security Issues</h3>
+                    <p>Report security vulnerabilities or concerns directly to our cyber defense team.</p>
+                    <a href="mailto:security@wintechpartners.com">security@wintechpartners.com</a>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-icon">💼</div>
+                    <h3>Enterprise Support</h3>
+                    <p>Dedicated account management and technical support for enterprise clients.</p>
+                    <a href="mailto:enterprise@wintechpartners.com">enterprise@wintechpartners.com</a>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-icon">🔧</div>
+                    <h3>Product-Specific Help</h3>
+                    <p>Specialized support for individual products in our portfolio.</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Contact product support through your application dashboard
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h3>Frequently Asked Questions</h3>
+                
+                <div class="faq-item">
+                    <p class="faq-question">How do I access support for a specific product?</p>
+                    <p class="faq-answer">Each product in our ecosystem has its own support portal accessible from the application's help section. For general inquiries, contact our unified support team at support@wintechpartners.com.</p>
+                </div>
+
+                <div class="faq-item">
+                    <p class="faq-question">What are your support hours?</p>
+                    <p class="faq-answer">Our global support team operates 24/7 for critical issues. Standard support requests are handled within 24 hours, Monday through Friday across all time zones.</p>
+                </div>
+
+                <div class="faq-item">
+                    <p class="faq-question">How do you handle data privacy in support interactions?</p>
+                    <p class="faq-answer">All support interactions are encrypted and governed by our comprehensive privacy policy. Support staff access only the minimum data necessary to resolve your issue.</p>
+                </div>
+
+                <div class="faq-item">
+                    <p class="faq-question">Can I get phone support?</p>
+                    <p class="faq-answer">Enterprise clients receive dedicated phone support. All other customers receive priority email and in-app support with guaranteed response times.</p>
+                </div>
+
+                <div class="faq-item">
+                    <p class="faq-question">How quickly do you respond to security reports?</p>
+                    <p class="faq-answer">Security reports to security@wintechpartners.com receive immediate attention with acknowledgment within 2 hours during business days.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        class Cursor {
+            constructor() {
+                this.cursor = document.querySelector('.cursor');
+                this.follower = document.querySelector('.cursor-follower');
+                this.pos = { x: 0, y: 0 };
+                this.mouse = { x: 0, y: 0 };
+                this.init();
+            }
+
+            init() {
+                document.addEventListener('mousemove', (e) => {
+                    this.mouse.x = e.clientX;
+                    this.mouse.y = e.clientY;
+                });
+
+                this.update();
+            }
+
+            update() {
+                this.pos.x += (this.mouse.x - this.pos.x) * 0.1;
+                this.pos.y += (this.mouse.y - this.pos.y) * 0.1;
+
+                this.cursor.style.transform = `translate(${this.mouse.x - 10}px, ${this.mouse.y - 10}px)`;
+                this.follower.style.transform = `translate(${this.pos.x - 20}px, ${this.pos.y - 20}px)`;
+
+                requestAnimationFrame(() => this.update());
+            }
+        }
+
+        class LanguageSelector {
+            constructor() {
+                this.selector = document.getElementById('language-select');
+                this.init();
+            }
+
+            init() {
+                const savedLang = localStorage.getItem('wtp-language') || 'en';
+                this.selector.value = savedLang;
+
+                this.selector.addEventListener('change', (e) => {
+                    const selectedLang = e.target.value;
+                    localStorage.setItem('wtp-language', selectedLang);
+                    this.showNotification(selectedLang);
+                });
+            }
+
+            showNotification(lang) {
+                const langNames = {
+                    en: 'English', es: 'Español', vi: 'Tiếng Việt', zh: '中文',
+                    fr: 'Français', de: 'Deutsch', ru: 'Русский',
+                    ko: '한국어', ja: '日本語', th: 'ไทย'
+                };
+
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: var(--dark-bg);
+                    padding: 2rem 3rem;
+                    border-radius: 15px;
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    backdrop-filter: blur(20px);
+                    z-index: 10000;
+                    font-weight: 600;
+                    text-align: center;
+                    opacity: 0;
+                    transition: all 0.3s var(--transition);
+                `;
+                notification.innerHTML = `
+                    <div style="color: var(--primary); margin-bottom: 0.5rem;">Language Updated</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                        ${langNames[lang]} selected
+                    </div>
+                `;
+
+                document.body.appendChild(notification);
+                setTimeout(() => notification.style.opacity = '1', 10);
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    setTimeout(() => notification.remove(), 300);
+                }, 2000);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const isMobile = window.matchMedia('(max-width: 768px)').matches;
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (!prefersReducedMotion && !isMobile) {
+                new Cursor();
+            }
+
+            new LanguageSelector();
+        });
+    </script>
+</body>
+</html>
